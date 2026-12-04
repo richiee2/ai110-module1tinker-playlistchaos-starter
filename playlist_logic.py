@@ -142,10 +142,10 @@ def compute_playlist_stats(playlists: PlaylistMap) -> Dict[str, object]:
     hype = unique_playlists.get("Hype", [])
     chill = unique_playlists.get("Chill", [])
     mixed = unique_playlists.get("Mixed", [])
-
+    # Calculate the Hype ratio using all unique songs.
     total = len(all_songs)
     hype_ratio = len(hype) / total if total > 0 else 0.0
-
+    # Calculate average energy across all unique songs.
     avg_energy = 0.0
     if all_songs:
         total_energy = sum(song.get("energy", 0) for song in all_songs)
@@ -198,6 +198,7 @@ def search_songs(
 
     for song in songs:
         value = str(song.get(field, "")).lower()
+        # Allow case-insensitive partial matches.
         if value and q in value:
             filtered.append(song)
 
