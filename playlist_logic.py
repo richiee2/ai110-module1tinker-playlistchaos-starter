@@ -48,6 +48,9 @@ def normalize_song(raw: Song) -> Song:
     if isinstance(tags, str):
         tags = [tags]
 
+    # Normalize tags by removing extra spaces and converting to lowercase.
+    tags = [tag.strip().lower() for tag in tags if isinstance(tag, str) and tag.strip()]    
+
     return {
         "title": title,
         "artist": artist,

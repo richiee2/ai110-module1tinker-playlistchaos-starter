@@ -146,3 +146,34 @@
 - Five consecutive Mixed selections: All returned Mixed songs.
 
 **Conclusion:** Lucky Pick now supports all three playlist categories and safely handles empty song lists. Controlled terminal testing helped identify problems that were not immediately noticeable during regular application testing.
+
+## Bug #6: Inconsistent Input Normalization
+
+**Expected behavior:** Song inputs should be normalized consistently by removing unnecessary spaces and converting comparison-based fields to lowercase.
+
+**Actual behavior:** Artist and genre were normalized correctly, but tags retained uppercase letters and unnecessary spaces.
+
+**AI-assisted debugging hypothesis:** The normalize_song() function converted string tags into a list without applying whitespace removal or lowercase conversion.
+
+**File:** playlist_logic.py
+
+**Function:** normalize_song()
+
+**Corrections:**
+
+- Removed unnecessary whitespace from tags.
+- Converted all string tags to lowercase.
+- Removed empty tags.
+- Filtered out non-string tags.
+- Preserved original song title capitalization for display purposes.
+
+**Retest results:**
+
+- Uppercase tags: Passed.
+- Tags containing extra spaces: Passed.
+- Empty tags: Passed.
+- Single-string tag: Passed.
+- Missing tags: Passed.
+- Streamlit interface test: Passed.
+
+**Conclusion:** The application now normalizes tags consistently without changing the other song fields. Both terminal and interface testing confirmed the correction. The effect of inconsistent tags on mood classification was not independently established.
