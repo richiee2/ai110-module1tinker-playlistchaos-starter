@@ -58,3 +58,27 @@
 
 **Conclusion:** The corrected calculation successfully reports the expected Hype ratio for the current playlist. Duplicate song handling will be investigated separately.
 
+## Bug #3: Incorrect Average Energy
+
+**Expected behavior:** The average energy should include the energy levels of songs from the Hype, Chill, and Mixed playlists.
+
+**Actual behavior:** The application displayed an average energy of 4.05 because it only summed the energy levels of Hype songs while dividing by the total number of songs.
+
+**AI-assisted debugging hypothesis:** The energy calculation was iterating over the wrong list of songs.
+
+**File:** playlist_logic.py
+
+**Original code:** `total_energy = sum(song.get("energy", 0) for song in hype)`
+
+**Corrected code:** `total_energy = sum(song.get("energy", 0) for song in all_songs)`
+
+**Explanation:** Replacing `hype` with `all_songs` ensures that the calculation includes energy levels from all three playlists.
+
+**Retest results:**
+
+- Original average energy: 4.05
+- Updated average energy: 5.73
+- Expected improvement: Average energy includes all playlists.
+- Observed result: Average energy increased as expected.
+
+**Conclusion:** The corrected calculation includes songs from all three playlists. Duplicate handling and independent numerical verification remain to be completed.
