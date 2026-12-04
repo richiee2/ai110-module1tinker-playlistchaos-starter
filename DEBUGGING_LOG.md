@@ -117,3 +117,32 @@
 **Test result:** Passed.
 
 **Conclusion:** The corrected function excludes duplicate songs from statistical calculations while continuing to count genuinely new songs. This debugging process demonstrated the importance of reviewing variable references and testing AI-assisted code changes before committing them.
+
+## Bug #5: Incorrect Lucky Pick Behavior
+
+**Expected behavior:** Lucky Pick should select songs from the playlist chosen by the user, include all three playlists when Any is selected, and safely handle empty playlists.
+
+**Actual behavior:** Mixed songs were excluded from Any mode, Mixed was unavailable in the dropdown, and selecting from an empty playlist caused an IndexError.
+
+**AI-assisted debugging hypothesis:** The Lucky Pick function excluded the Mixed playlist, and the random selection function did not check whether the song list was empty.
+
+**Files:** playlist_logic.py and app.py
+
+**Functions:** lucky_pick(), random_choice_or_none(), and lucky_section()
+
+**Corrections:**
+
+- Added Mixed songs to the Any selection mode.
+- Added a separate condition for Mixed-only selection.
+- Added an empty-list check before random selection.
+- Added Mixed to the Streamlit dropdown options.
+
+**Retest results:**
+
+- Any mode with only Mixed songs: Passed.
+- Empty playlist returning None: Passed.
+- Mixed-only terminal selection: Passed.
+- Mixed dropdown availability: Passed.
+- Five consecutive Mixed selections: All returned Mixed songs.
+
+**Conclusion:** Lucky Pick now supports all three playlist categories and safely handles empty song lists. Controlled terminal testing helped identify problems that were not immediately noticeable during regular application testing.

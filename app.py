@@ -297,9 +297,10 @@ def lucky_section(playlists):
     """Render the lucky pick controls and result."""
     st.header("Lucky pick")
 
+    #Allow users to select any of the three playlists.
     mode = st.selectbox(
         "Pick from",
-        options=["any", "hype", "chill"],
+        options=["any", "hype", "chill", "mixed"],
         index=0,
     )
 
