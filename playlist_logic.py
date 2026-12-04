@@ -108,13 +108,31 @@ def merge_playlists(a: PlaylistMap, b: PlaylistMap) -> PlaylistMap:
 
 def compute_playlist_stats(playlists: PlaylistMap) -> Dict[str, object]:
     """Compute statistics across all playlists."""
+    
+    # Remove duplicate songs before calculating statistics.
+    unique_playlists: PlaylistMap = {}
+    seen = set()
+
+    for mood, songs in playlists.items():
+        unique_playlists[mood] = []
+
+        for song in songs:
+            key = (
+                 song.get("title", "").strip().lower(),
+                song.get("artist", "").strip().lower()
+            )
+
+            if key not in seen:
+                seen.add(key)
+                unique_playlists[mood].append(song)
+        
     all_songs: List[Song] = []
-    for songs in playlists.values():
+    for songs in unique_playlists.values():
         all_songs.extend(songs)
 
-    hype = playlists.get("Hype", [])
-    chill = playlists.get("Chill", [])
-    mixed = playlists.get("Mixed", [])
+    hype = unique_playlists.get("Hype", [])
+    chill = unique_playlists.get("Chill", [])
+    mixed = unique_playlists.get("Mixed", [])
 
     total = len(all_songs)
     hype_ratio = len(hype) / total if total > 0 else 0.0

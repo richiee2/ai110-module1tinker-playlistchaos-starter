@@ -82,3 +82,38 @@
 - Observed result: Average energy increased as expected.
 
 **Conclusion:** The corrected calculation includes songs from all three playlists. Duplicate handling and independent numerical verification remain to be completed.
+
+## Bug #4: Incorrect Unique Song Counting
+
+**Expected behavior:** Playlist statistics should count each unique song only once, even when duplicate songs are added.
+
+**Actual behavior:** Adding Hotel California twice increased the total song count from 22 to 24 and incorrectly affected the Hype ratio, average energy, and artist count.
+
+**AI-assisted debugging hypothesis:** The statistics function combined all playlist entries without checking for duplicate songs.
+
+**File:** playlist_logic.py
+
+**Function:** compute_playlist_stats()
+
+**Original code:** The function used `all_songs.extend(songs)` to combine playlist entries without checking for duplicates.
+
+**Correction:** Created a `unique_playlists` dictionary and a `seen` set to identify duplicate songs using normalized titles and artists.
+
+**Initial testing issue:** The first implementation created a collection of unique songs but continued calculating statistics using the original playlists. This was corrected by replacing the original playlist references with `unique_playlists`.
+
+**Implementation decision:** When duplicate songs exist, the first occurrence is retained for statistical calculations. The original playlist entries are not deleted.
+
+**Retest results:**
+
+| Statistic | Duplicate-song test | New-song test |
+|---|---:|---:|
+| Total songs | 22 | 23 |
+| Hype songs | 11 | 12 |
+| Chill songs | 6 | 6 |
+| Mixed songs | 5 | 5 |
+| Hype ratio | 0.50 | 0.52 |
+| Average energy | 5.73 | 5.83 |
+
+**Test result:** Passed.
+
+**Conclusion:** The corrected function excludes duplicate songs from statistical calculations while continuing to count genuinely new songs. This debugging process demonstrated the importance of reviewing variable references and testing AI-assisted code changes before committing them.
