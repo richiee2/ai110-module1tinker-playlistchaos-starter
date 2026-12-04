@@ -28,3 +28,33 @@
 - que — Passed
 
 **Conclusion:** All six retests passed. The correction successfully supports partial and case-insensitive artist searches.
+
+
+## Bug #2: Incorrect Hype Ratio
+
+**Expected behavior:** The Hype ratio should represent the proportion of songs classified as Hype compared to the total number of songs.
+
+**Actual behavior:** The application displayed a Hype ratio of 1.00 despite having only 11 Hype songs out of 22 total songs.
+
+**AI-assisted debugging hypothesis:** The calculation was dividing the number of Hype songs by itself instead of the total number of songs.
+
+**File:** playlist_logic.py
+
+**Line:** 119
+
+**Original code:** `total = len(hype)`
+
+**Corrected code:** `total = len(all_songs)`
+
+**Explanation:** The original calculation only counted Hype songs in the denominator. The corrected calculation includes songs from the Hype, Chill, and Mixed playlists.
+
+**Retest results:**
+
+- Total songs: 22
+- Hype songs: 11
+- Expected Hype ratio: 0.50
+- Actual Hype ratio after correction: 0.50
+- Test result: Passed
+
+**Conclusion:** The corrected calculation successfully reports the expected Hype ratio for the current playlist. Duplicate song handling will be investigated separately.
+
