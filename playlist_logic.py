@@ -108,27 +108,33 @@ def merge_playlists(a: PlaylistMap, b: PlaylistMap) -> PlaylistMap:
         merged[key].extend(b.get(key, []))
     return merged
 
-
-def compute_playlist_stats(playlists: PlaylistMap) -> Dict[str, object]:
-    """Compute statistics across all playlists."""
-    
-    # Remove duplicate songs before calculating statistics.
+def remove_duplicate_songs(playlists: PlaylistMap) -> PlaylistMap:
+    """Return playlists containing only unique songs."""
     unique_playlists: PlaylistMap = {}
     seen = set()
 
+    # Identify duplicates using normalized titles and artists.
     for mood, songs in playlists.items():
         unique_playlists[mood] = []
 
         for song in songs:
             key = (
-                 song.get("title", "").strip().lower(),
+                song.get("title", "").strip().lower(),
                 song.get("artist", "").strip().lower()
             )
 
             if key not in seen:
                 seen.add(key)
                 unique_playlists[mood].append(song)
-        
+
+    return unique_playlists
+
+def compute_playlist_stats(playlists: PlaylistMap) -> Dict[str, object]:
+    """Compute statistics across all playlists."""
+
+    # Remove duplicate songs before calculating statistics.
+    unique_playlists = remove_duplicate_songs(playlists)
+
     all_songs: List[Song] = []
     for songs in unique_playlists.values():
         all_songs.extend(songs)
@@ -157,6 +163,9 @@ def compute_playlist_stats(playlists: PlaylistMap) -> Dict[str, object]:
         "top_artist": top_artist,
         "top_artist_count": top_count,
     }
+
+
+
 
 
 def most_common_artist(songs: List[Song]) -> Tuple[str, int]:

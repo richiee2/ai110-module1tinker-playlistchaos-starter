@@ -177,3 +177,43 @@
 - Streamlit interface test: Passed.
 
 **Conclusion:** The application now normalizes tags consistently without changing the other song fields. Both terminal and interface testing confirmed the correction. The effect of inconsistent tags on mood classification was not independently established.
+
+## Code Refactoring: Playlist Statistics
+
+**File:** playlist_logic.py
+
+**Original function:** compute_playlist_stats()
+
+**New helper function:** remove_duplicate_songs()
+
+**Purpose:** Improve code readability, maintainability, and organization without changing application behavior.
+
+**Original design:** The compute_playlist_stats() function handled both duplicate song detection and statistical calculations.
+
+**Refactoring changes:**
+
+- Extracted duplicate detection into a separate helper function.
+- Reduced the complexity of compute_playlist_stats().
+- Improved separation of responsibilities.
+- Preserved the existing duplicate identification rules and first-occurrence selection.
+- Preserved all existing statistical calculations.
+
+**Testing results:**
+
+- Original baseline terminal test: Passed.
+- Empty playlist test: Passed.
+- Cross-playlist duplicate test: Passed.
+- Streamlit interface test: Passed.
+
+**Before and after statistics:**
+
+| Statistic | Before | After |
+|---|---|---|
+| Total songs | 22 | 22 |
+| Hype songs | 11 | 11 |
+| Chill songs | 6 | 6 |
+| Mixed songs | 5 | 5 |
+| Hype ratio | 0.50 | 0.50 |
+| Average energy | 5.73 | 5.73 |
+
+**Conclusion:** The refactoring improved code organization and reusability while preserving application behavior in all tested scenarios. No new functionality was introduced during this refactoring.
